@@ -7,13 +7,6 @@
     "enabled": false
   },
   {
-    "name": "daily-check",
-    "schedule": "0 9 * * *",
-    "type": "agent",
-    "job": "Check for dependency updates in package.json and report any outdated packages.",
-    "enabled": false
-  },
-  {
     "name": "ping",
     "schedule": "*/1 * * * *",
     "type": "command",
@@ -21,34 +14,31 @@
     "enabled": true
   },
   {
-    "name": "cleanup-logs",
-    "schedule": "0 0 * * 0",
-    "type": "command",
-    "command": "ls -la logs/",
-    "enabled": false
-  },
-  {
-    "name": "ping-status",
-    "schedule": "*/5 * * * *",
-    "type": "http",
-    "url": "https://example.com/status",
-    "method": "POST",
-    "vars": { "source": "heartbeat" },
-    "enabled": false
-  },
-  {
-    "name": "health-check",
-    "schedule": "*/10 * * * *",
-    "type": "http",
-    "url": "https://example.com/health",
-    "method": "GET",
-    "enabled": false
-  },
-  {
     "name": "daily-financial-research",
     "schedule": "0 14 * * 1-5",
     "type": "agent",
     "job": "Read the file at operating_system/FINANCIAL_ADVISOR/FINANCIAL_ADVISOR.md and complete the tasks described there.",
     "enabled": true
+  },
+  {
+    "name": "weekly-dependency-audit",
+    "schedule": "0 10 * * 1",
+    "type": "agent",
+    "job": "Read the file at operating_system/FLMLNK_TASKS/DEPENDENCY_AUDIT.md and complete the tasks described there.",
+    "enabled": true
+  },
+  {
+    "name": "daily-product-research",
+    "schedule": "0 9 * * 1-5",
+    "type": "agent",
+    "job": "Read the file at operating_system/FLMLNK_TASKS/PRODUCT_RESEARCH.md and complete the tasks described there.",
+    "enabled": false
+  },
+  {
+    "name": "weekly-codebase-review",
+    "schedule": "0 11 * * 3",
+    "type": "agent",
+    "job": "Read the file at operating_system/FLMLNK_TASKS/CODEBASE_REVIEW.md and complete the tasks described there.",
+    "enabled": false
   }
 ]

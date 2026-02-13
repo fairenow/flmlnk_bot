@@ -8,34 +8,24 @@
     "enabled": false
   },
   {
-    "name": "on-webhook-log",
+    "name": "on-product-pr-merged",
     "watch_path": "/webhook",
     "actions": [
-      { "type": "command", "command": "echo 'webhook received: {{body}}'" }
+      {
+        "type": "agent",
+        "job": "A webhook was received indicating a change to the Flmlnk product. Review the payload below and generate a brief summary of what changed and whether any follow-up work is needed (dependency updates, schema migrations, etc.):\n\n{{body}}"
+      }
     ],
     "enabled": false
   },
   {
-    "name": "review-github-event",
-    "watch_path": "/github/webhook",
-    "actions": [
-      { "type": "agent", "job": "A GitHub event occurred. Review the payload and summarize what happened:\n{{body}}" }
-    ],
-    "enabled": false
-  },
-  {
-    "name": "react-to-webhook",
+    "name": "on-issue-created",
     "watch_path": "/webhook",
     "actions": [
-      { "type": "agent", "job": "A webhook was received. Analyze the payload and decide if any action is needed:\n{{body}}" }
-    ],
-    "enabled": false
-  },
-  {
-    "name": "forward-github",
-    "watch_path": "/github/webhook",
-    "actions": [
-      { "type": "http", "url": "https://example.com/hook", "method": "POST", "vars": { "source": "github" } }
+      {
+        "type": "agent",
+        "job": "A new issue or bug report was received for Flmlnk. Analyze the payload, clone flmlnk_convex_codex (see operating_system/FLMLNK_CONTEXT.md for instructions), investigate the relevant code, and write a diagnostic report with suggested fixes. Do NOT make changes — just investigate and report.\n\nPayload:\n{{body}}"
+      }
     ],
     "enabled": false
   },
@@ -43,7 +33,7 @@
     "name": "forward-webhook",
     "watch_path": "/webhook",
     "actions": [
-      { "type": "http", "url": "https://example.com/hook", "method": "POST", "vars": { "source": "webhook" } }
+      { "type": "http", "url": "https://example.com/hook", "method": "POST", "vars": { "source": "flmlnk-bot" } }
     ],
     "enabled": false
   }
